@@ -1,0 +1,13 @@
+{
+  "siteTitle": "School Portals",
+  "showListOnHomePage": false,
+  "schools": [
+    {
+      "slug": "royalhill",
+      "name": "Royal Hill Academy",
+      "town": "Abesim, Sunyani",
+      "colour": "#1e4fbf",
+      "portalUrl": "https://script.google.com/macros/s/PASTE-THE-SCHOOL-WEB-APP-ID-HERE/exec"
+    }
+  ]
+}
