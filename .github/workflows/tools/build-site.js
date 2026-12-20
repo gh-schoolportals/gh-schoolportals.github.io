@@ -40,7 +40,10 @@ const problems = [], seen = {}, built = [];
 const list = cfg.showListOnHomePage
   ? '<ul>' + built.map(b => '<li><a href="' + b.slug + '/" style="border-color:' + b.colour + '"><strong>' + esc(b.name) + '</strong><span>' + esc(b.town) + '</span></a></li>').join('') + '</ul>'
   : '<p>Use the web address your school gave you.</p>';
-fs.writeFileSync(path.join(out, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(cfg.siteTitle || 'School Portals')}</title>
+/* your own home page (index.html at the top of the repository) is kept; otherwise a simple one is made */
+const ownHome = path.join(root, 'index.html');
+if (fs.existsSync(ownHome)) fs.copyFileSync(ownHome, path.join(out, 'index.html'));
+else fs.writeFileSync(path.join(out, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(cfg.siteTitle || 'School Portals')}</title>
 <style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f7f6;color:#223}main{max-width:720px;margin:0 auto;padding:40px 20px}h1{font-size:30px}p{font-size:18px}ul{list-style:none;padding:0;display:grid;gap:12px}a{display:flex;flex-direction:column;gap:4px;padding:18px;background:#fff;border-radius:12px;border-left:6px solid;text-decoration:none;color:#223;font-size:19px;box-shadow:0 1px 4px rgba(0,0,0,.08)}a span{font-size:15px;color:#667}</style></head>
 <body><main><h1>${esc(cfg.siteTitle || 'School Portals')}</h1>${list}</main></body></html>`);
 fs.writeFileSync(path.join(out, '404.html'), '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found</title><p style="font-family:Arial;font-size:18px;padding:30px">This school address was not found. Check the link your school gave you.</p>');
