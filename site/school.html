@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{NAME}} – School Portal</title>
+<meta name="description" content="{{NAME}} school portal for students, parents and teachers.">
+<meta name="theme-color" content="{{COLOUR}}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{NAME}}">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html,body{margin:0;height:100%;background:#f6f7f6;font-family:Arial,Helvetica,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #wait{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#334;font-size:18px;text-align:center;padding:20px}
+  #wait .dot{width:46px;height:46px;border-radius:50%;border:5px solid #dde;border-top-color:{{COLOUR}};animation:s 1s linear infinite}
+  #wait a{color:{{COLOUR}};font-weight:bold}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="wait">
+  <div class="dot"></div>
+  <div><strong>{{NAME}}</strong><br>Opening the school portal…</div>
+  <div style="font-size:14px">Taking long? <a href="{{URL}}" target="_top" rel="noopener">Open the portal directly</a></div>
+</div>
+<iframe id="portal" src="{{URL}}" title="{{NAME}} school portal"
+  allow="camera; microphone; clipboard-read; clipboard-write; fullscreen; geolocation"
+  onload="document.getElementById('wait').style.display='none'"></iframe>
+</body>
+</html>
